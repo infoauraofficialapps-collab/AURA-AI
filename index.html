@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="AURA-AI — আপনার বাংলা AI সহকারী">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <title>AURA-AI</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark">B</div>
+      <div class="brand"><strong>AURA-AI</strong><span>আপনার বাংলা AI সহকারী</span></div>
+      <button id="newChat" class="new-chat" type="button">নতুন চ্যাট</button>
+    </header>
+    <main>
+      <section class="welcome" id="welcome">
+        <div class="orb">✦</div>
+        <p class="eyebrow">স্বাগতম</p>
+        <h1>কী জানতে চান আজ?</h1>
+        <p class="sub">বাংলায় লিখুন। AURA-AI সাহায্য করার চেষ্টা করবে।</p>
+        <div class="suggestions">
+          <button type="button" data-prompt="আমাকে ইংরেজি শেখার একটি সহজ রুটিন দিন।">ইংরেজি শিখতে সাহায্য</button>
+          <button type="button" data-prompt="বাংলাদেশে ছোট ব্যবসা শুরু করার কিছু ধারণা দিন।">ব্যবসার ধারণা</button>
+          <button type="button" data-prompt="আজকের পড়াশোনার জন্য একটি সময়সূচি তৈরি করুন।">পড়াশোনার রুটিন</button>
+        </div>
+      </section>
+      <section id="chat" class="chat" aria-live="polite"></section>
+    </main>
+    <form id="composer" class="composer">
+      <textarea id="prompt" rows="1" maxlength="4000" placeholder="এখানে আপনার প্রশ্ন লিখুন..." aria-label="আপনার প্রশ্ন"></textarea>
+      <button id="send" type="submit" aria-label="পাঠান">➤</button>
+      <div class="disclaimer">AURA-AI ভুলও করতে পারে। গুরুত্বপূর্ণ তথ্য যাচাই করে নিন।</div>
+    </form>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

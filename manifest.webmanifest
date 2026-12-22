@@ -1,0 +1,10 @@
+{
+  "name": "AURA-AI",
+  "short_name": "AURA-AI",
+  "description": "আপনার বাংলা AI সহকারী",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1714",
+  "theme_color": "#10251f",
+  "icons": []
+}
