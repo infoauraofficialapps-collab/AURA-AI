@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura Pay - সাবস্ক্রিপশন</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1030;color:#fff;font-family:sans-serif}
+main{max-width:420px;margin:auto;padding:16px}
+h1{color:#3ddc84;text-align:center}
+.card{display:block;width:100%;background:#1b1f4a;color:#fff;border:2px solid transparent;border-radius:12px;padding:14px;margin:8px 0;font-size:17px;text-align:left}
+.card.on{border-color:#3ddc84}
+.row{display:flex;justify-content:space-between;align-items:center;background:#1b1f4a;border-radius:12px;padding:12px;margin:8px 0}
+button{cursor:pointer}
+.copy,#send{background:#3ddc84;color:#06210f;border:0;border-radius:8px;padding:10px 14px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;font-size:16px}
+#send{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Aura Pay</h1>
+<h3>১. প্ল্যান বেছে নিন</h3>
+<div id="plans"></div>
+<h3>২. Send Money করুন</h3>
+<div id="numbers"></div>
+<h3>৩. তথ্য দিন</h3>
+<form id="f">
+<input id="user" placeholder="আপনার Aura নাম বা ফোন নম্বর" required>
+<select id="method"></select>
+<input id="trx" placeholder="ট্রানজেকশন আইডি" required>
+<button id="send">মেসেজ তৈরি ও কপি করুন</button>
+</form>
+<textarea id="out" rows="6" readonly hidden></textarea>
+<p id="note" hidden>এই মেসেজটি Aura অ্যাপে Aura Official-কে পাঠান। যাচাইয়ের পর প্ল্যান চালু হবে।</p>
+</main>
+<script>
+// ===== এখানে নাম, দাম, নম্বর বদলাবেন =====
+const PLANS = [["স্ট্যান্ডার্ড",200],["প্রো",250],["ম্যাক্স",300]];
+const NUMBERS = {"বিকাশ":"01786973619","নগদ":"01786973619","রকেট":"017869736195"};
+// ======================================
+
+const $ = id => document.getElementById(id);
+let plan = PLANS[0];
+
+function copy(text, btn){
+  const fail = () => prompt("কপি করুন:", text);
+  if (!navigator.clipboard) return fail();
+  navigator.clipboard.writeText(text)
+    .then(() => btn.textContent = "কপি হয়েছে")
+    .catch(fail);
+}
+
+PLANS.forEach((p,i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "card" + (i ? "" : " on");
+  b.textContent = p[0] + " — ৳" + p[1] + "/মাস";
+  b.onclick = () => {
+    plan = p;
+    document.querySelectorAll(".card").forEach(c => c.classList.remove("on"));
+    b.classList.add("on");
+  };
+  $("plans").append(b);
+});
+
+Object.entries(NUMBERS).forEach(([name,num]) => {
+  const row = document.createElement("div");
+  row.className = "row";
+  const label = document.createElement("span");
+  label.textContent = name + ": " + num;
+  const b = document.createElement("button");
+  b.className = "copy";
+  b.textContent = "কপি";
+  b.onclick = () => copy(num, b);
+  row.append(label, b);
+  $("numbers").append(row);
+  $("method").add(new Option(name));
+});
+
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const msg = "Aura সাবস্ক্রিপশন\nইউজার: " + $("user").value +
+    "\nপ্ল্যান: " + plan[0] + " (৳" + plan[1] + ")" +
+    "\nমাধ্যম: " + $("method").value +
+    "\nTrxID: " + $("trx").value;
+  $("out").value = msg;
+  $("out").hidden = $("note").hidden = false;
+  copy(msg, $("send"));
+};
+</script>
+</body>
+</html>
